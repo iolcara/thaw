@@ -85,6 +85,7 @@ int main() {
         styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable
         backing:NSBackingStoreBuffered defer:NO];
     [window setReleasedWhenClosed:NO];
+    [window setRestorable:NO];  // ask macOS not to save anything about this window
     [window setTitle:@"Thaw"];
     [window setContentAspectRatio:frame.size];
     [window setContentMinSize:NSMakeSize(Canvas::W * 2, Canvas::H * 2)];

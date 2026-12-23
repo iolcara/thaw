@@ -5,7 +5,7 @@
 #include <cstdlib>
 
 // The nearest whole number. The tiny nudge is for decimals: 41.9 F is 5.5 C, but computers get 5.4999999.
-static double nearest(double value) { return std::round(value + std::copysign(1e-9, value)); }
+static std::string nearest(double value) { return std::to_string(std::llround(value + std::copysign(1e-9, value))); }
 
 static const Color PANEL = 0x1a2430, FRAME = 0xb48a4a, PAPER = 0xf2e6c8, QUIET = 0xa9b4b8, FIELD = 0x0e151d, ACCENT = 0xe8b04a;
 
@@ -43,7 +43,7 @@ bool App::read(int which, double& value) const {
 
 std::string App::answer() const {
   double a, b, c;
-  if (!quadratic) return read(0, a) ? number(nearest(to_celsius(a))) + "*C" : "...";
+  if (!quadratic) return read(0, a) ? nearest(to_celsius(a)) + "*C" : "...";
   if (!read(1, a) || !read(2, b) || !read(3, c)) return "...";
   if (a == 0) return "A CAN'T BE 0";
   Roots roots = solve_quadratic(a, b, c);

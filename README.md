@@ -32,11 +32,16 @@ You need Apple's command line tools (`xcode-select --install`). Nothing else to 
 | `app/main.mm` | The Mac window |
 | `app/test_app.cpp` | Checks the app without opening a window |
 
+## Privacy
+
+Thaw runs only on your computer. It has no internet code, saves nothing you type, and quits when you close its window.
+
 ## Limits
 
 - The app rounds Celsius to the nearest whole degree. The terminal version doesn't.
 - Quadratic answers show six digits.
 - If two answers agree to about seven digits or more, they may count as one.
+- With very long numbers (around 8 digits), an equation that just misses having an answer may show one.
 - Freezing and boiling are for plain water at sea level.
 - Each box holds 8 characters, with no copy and paste.
 - Switching calculators needs a mouse, and VoiceOver can't read the screen.

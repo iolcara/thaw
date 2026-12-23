@@ -39,6 +39,7 @@ int main() {
   Roots mixed = solve_quadratic(1, -9999999, 1.23456);
   check(std::abs(mixed.second / 1.23456012e-7 - 1) < 1e-6, "1, -9999999, 1.23456 keeps its small answer");
   check(!std::signbit(solve_quadratic(-1, 0, 0).first), "-1, 0, 0 gives 0, not -0");
+  check(solve_quadratic(1, -0.0, -4).first == 2, "1, -0, -4 lists 2 first, like 1, 0, -4");
 
   return failures;
 }

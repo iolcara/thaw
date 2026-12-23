@@ -7,6 +7,7 @@ double to_celsius(double fahrenheit) {
 }
 
 Roots solve_quadratic(double a, double b, double c) {
+  b += 0.0;  // turns "-0" into "0", so the answers keep their order
   double discriminant = b*b - 4*a*c;
 
   // Computers can't store most decimals exactly, so a discriminant that should be 0 can
