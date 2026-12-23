@@ -6,6 +6,7 @@ parts="../calculators.cpp canvas.cpp scene.cpp app.cpp"
 flags="-std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter"
 
 tests=$(mktemp -d)
+trap 'rm -rf "$tests"' EXIT  # clean up, even if something fails
 c++ $flags $parts test_app.cpp -o "$tests/thaw_test"
 "$tests/thaw_test"
 
