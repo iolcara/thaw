@@ -2,6 +2,7 @@
 #import <Cocoa/Cocoa.h>
 #include "app.h"
 
+// Kept here instead of inside PixelView because there's only ever one window.
 static App app;
 static Canvas canvas;
 static bool still = false;  // the Mac's "Reduce motion" setting
@@ -12,6 +13,7 @@ static bool still = false;  // the Mac's "Reduce motion" setting
 @implementation PixelView
 - (id)initWithFrame:(NSRect)frame {
   self = [super initWithFrame:frame];
+// This check, and the objc_arc one below, are for test builds on Linux with a stand-in for Apple's tools.
 #ifdef __APPLE__
   still = [[NSWorkspace sharedWorkspace] accessibilityDisplayShouldReduceMotion];
 #endif
@@ -25,6 +27,7 @@ static bool still = false;  // the Mac's "Reduce motion" setting
 - (void)tick:(NSTimer *)timer { app.tick(); [self setNeedsDisplay:YES]; }
 - (void)changed { if (still) app.finish_moving(); [self setNeedsDisplay:YES]; }
 
+// Hands the canvas to the Mac as an image, stretched to fill the window. It's rebuilt every time because the picture keeps moving.
 - (void)drawRect:(NSRect)dirty {
   app.draw(canvas);
   NSBitmapImageRep *image = [[NSBitmapImageRep alloc] initWithBitmapDataPlanes:NULL
@@ -46,6 +49,7 @@ static bool still = false;  // the Mac's "Reduce motion" setting
     if (key == NSDeleteCharacter || key == NSBackspaceCharacter) app.erase();
     else if (key == NSTabCharacter || key == NSCarriageReturnCharacter) app.next_box();
     else if (key == NSBackTabCharacter) app.next_box(-1);
+    // Keys like the arrows have codes above 127.
     else if (key < 128) app.type((char)key);
   }
   [self changed];
@@ -54,6 +58,7 @@ static bool still = false;  // the Mac's "Reduce motion" setting
 - (void)mouseDown:(NSEvent *)event {
   NSPoint p = [self convertPoint:[event locationInWindow] fromView:nil];
   NSSize size = [self bounds].size;
+  // The Mac counts up from the bottom of the window, and the canvas counts down from the top.
   app.click((int)(p.x * Canvas::W / size.width), (int)((size.height - p.y) * Canvas::H / size.height));
   [self changed];
 }

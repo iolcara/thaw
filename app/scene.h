@@ -12,4 +12,4 @@ struct Scene {
 };
 
 void draw_scene(Canvas& canvas, const Scene& scene);
-std::string number(double value);
+std::string number(double value);  // a number as text, for the picture and the panel

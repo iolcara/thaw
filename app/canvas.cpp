@@ -1,3 +1,4 @@
+// The basic drawing tools: boxes, lines and letters.
 #include "canvas.h"
 #include <algorithm>
 #include <cstdlib>
@@ -31,6 +32,7 @@ void Canvas::outline(int x, int y, int w, int h, Color c) {
 }
 
 void Canvas::line(int x0, int y0, int x1, int y1, Color c) {
+  // One step per pixel along the longer direction, so the line has no gaps.
   int steps = std::max(std::abs(x1 - x0), std::abs(y1 - y0));
   for (int i = 0; i <= steps; i++)
     dot(x0 + (steps ? (x1 - x0) * i / steps : 0), y0 + (steps ? (y1 - y0) * i / steps : 0), c);
@@ -38,6 +40,7 @@ void Canvas::line(int x0, int y0, int x1, int y1, Color c) {
 
 void Canvas::text(int x, int y, const std::string& words, Color c, int size) {
   for (char letter : words) {
+    // Letters that aren't in the font are left blank.
     const char* found = std::strchr(LETTERS, letter);
     if (found && letter)
       for (int row = 0; row < 7; row++)

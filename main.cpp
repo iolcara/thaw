@@ -1,8 +1,10 @@
+// The Terminal version: asks for numbers, hands them to calculators.cpp and prints the answers.
 #include "calculators.h"
 #include <cmath>
 #include <cstdlib>
 #include <iostream>
 
+// Asks one question and returns the number. Ends the program if the answer can't be used.
 double ask(const char* question) {
   double answer;
   std::cout << question;
@@ -10,6 +12,7 @@ double ask(const char* question) {
     std::cout << "\nThat isn't a number.\n";
     std::exit(1);
   }
+  // Far beyond this range, b*b in the quadratic would overflow or vanish, and the answer would be nonsense.
   double size = std::abs(answer);
   if (answer != 0 && !(size >= 1e-100 && size <= 1e100)) {
     std::cout << "\nThat number is too big or too small.\n";

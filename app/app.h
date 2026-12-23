@@ -6,9 +6,9 @@
 class App {
  public:
   void type(char letter);         // a digit, a minus sign or a decimal point
-  void erase();
+  void erase();  // remove the last character
   void next_box(int step = 1);    // Tab, or -1 for Shift-Tab
-  void click(int x, int y);
+  void click(int x, int y);  // in canvas pixels
   void tick();                    // move the picture forward one frame
   void finish_moving();           // jump to the end of the thaw
   void draw(Canvas& canvas) const;
@@ -17,11 +17,11 @@ class App {
   std::string note() const;       // the small line under it
 
  private:
-  bool read(int box, double& value) const;
-  Scene goal() const;
+  bool read(int box, double& value) const;  // a box's number, or false if there isn't one yet
+  Scene goal() const;  // what the picture is moving toward
 
-  bool quadratic = false;
+  bool quadratic = false;  // which calculator is showing
   int box = 0;  // the box you're typing in: 0 is Fahrenheit, 1 to 3 are a, b and c
-  std::string typed[4] = {"14", "1", "-3", "2"};
-  Scene scene;
+  std::string typed[4] = {"14", "1", "-3", "2"};  // what's in each box, starting with examples
+  Scene scene;  // what the picture shows right now
 };
