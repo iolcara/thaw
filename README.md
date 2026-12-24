@@ -34,7 +34,7 @@ You need Apple's command line tools (`xcode-select --install`). Nothing else to 
 
 ## Privacy
 
-Thaw runs only on your computer. It has no internet code, saves nothing you type, and quits when you close its window.
+Thaw runs only on your computer. It has no internet code, saves nothing you type, and quits when you close its window. macOS may keep a small graphics cache for it, as it does for other apps.
 
 ## Limits
 
