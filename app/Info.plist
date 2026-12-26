@@ -7,8 +7,8 @@
   <key>CFBundleIdentifier</key><string>com.iolcara.thaw</string>
   <key>CFBundleIconFile</key><string>Thaw</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.2</string>
-  <key>CFBundleVersion</key><string>4</string>
+  <key>CFBundleShortVersionString</key><string>1.3</string>
+  <key>CFBundleVersion</key><string>6</string>
   <!-- Both of these ask macOS not to save the app's state. Apple doesn't document the first one. -->
   <key>NSDisablePersistence</key><true/>
   <key>NSQuitAlwaysKeepsWindows</key><false/>

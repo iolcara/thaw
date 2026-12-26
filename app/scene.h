@@ -8,7 +8,7 @@ struct Scene {
   double steam = 0;     // 0 is none, 1 is boiling
   bool curve = false;   // draw y = a*x*x + b*x + c, with the sea as y = 0
   double a = 0, b = 0, c = 0;
-  int frame = 0;        // counts up, to move the snow and waves
+  int frame = 0;        // counts up while the picture is moving, for the snow and waves
 };
 
 void draw_scene(Canvas& canvas, const Scene& scene);

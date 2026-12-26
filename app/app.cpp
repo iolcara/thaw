@@ -22,20 +22,22 @@ static const Rect BOXES[] = {{8, 162, 74, 17}, {8, 162, 54, 17}, {68, 162, 54, 1
 static const char* LABELS[] = {"FAHRENHEIT", "A", "B", "C"};
 
 // Ignores anything that wouldn't make a number, so the rest of the app never sees bad input.
-// 8 characters is all that fits in a box.
+// 8 characters is all that fits in the boxes for a, b and c.
 void App::type(char letter) {
   std::string& text = typed[box];
   bool ok = (letter >= '0' && letter <= '9') || (letter == '-' && text.empty()) ||
             (letter == '.' && text.find('.') == std::string::npos);
   if (ok && text.size() < 8) text += letter;
+  awake = LIVELY;
 }
 
-void App::erase() { if (!typed[box].empty()) typed[box].pop_back(); }
+void App::erase() { if (!typed[box].empty()) typed[box].pop_back(); awake = LIVELY; }
 
 // Goes around boxes 1, 2 and 3 in a loop. The + 3 keeps Shift-Tab from going below zero.
-void App::next_box(int step) { if (quadratic) box = 1 + (box - 1 + step + 3) % 3; }
+void App::next_box(int step) { if (quadratic) box = 1 + (box - 1 + step + 3) % 3; awake = LIVELY; }
 
 void App::click(int x, int y) {
+  awake = LIVELY;
   for (int i = 0; i < 2; i++)
     if (TABS[i].holds(x, y) && quadratic != (i == 1)) { quadratic = i == 1; box = quadratic ? 1 : 0; }
   // Only the boxes that are showing: 1 to 3 for quadratic, or just 0.
@@ -87,23 +89,35 @@ Scene App::goal() const {
     want.thaw = f >= 32;
     want.steam = f >= 212;
   } else {
-    // The box is empty, probably mid-edit. Leave the ice as it is.
+    // No number yet, such as an empty box or a lone minus sign. Leave the ice as it is.
     want.thaw = scene.thaw > 0.5;
   }
   return want;
 }
 
 void App::tick() {
+  if (still) { finish_moving(); return; }
   Scene want = goal();
   // Change by at most 0.06 a frame, so a full thaw takes about a second.
   auto toward = [](double now, double then) { return now + std::clamp(then - now, -0.06, 0.06); };
   want.thaw = toward(scene.thaw, want.thaw);
   want.steam = toward(scene.steam, want.steam);
-  want.frame = scene.frame + 1;
+  want.frame = scene.frame + moving();
+  if (awake > 0) awake--;
   scene = want;
 }
 
 void App::finish_moving() { scene = goal(); }
+
+// Draws on a spare sheet first, so the window only has to do its part when at least one pixel is different.
+bool App::redraw(Canvas& canvas) const {
+  static Canvas next;
+  if (!visible) return false;
+  draw(next);
+  if (next.pixels == canvas.pixels) return false;
+  canvas = next;
+  return true;
+}
 
 void App::draw(Canvas& canvas) const {
   draw_scene(canvas, scene);
