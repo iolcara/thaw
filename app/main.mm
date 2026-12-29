@@ -108,6 +108,7 @@ int main() {
     NSMenu *bar = [[NSMenu alloc] init], *menu = [[NSMenu alloc] init];
     NSMenuItem *item = [[NSMenuItem alloc] init];
     [menu addItemWithTitle:@"Close Window" action:@selector(performClose:) keyEquivalent:@"w"];
+    [menu addItemWithTitle:@"Hide Thaw" action:@selector(hide:) keyEquivalent:@"h"];
     [menu addItemWithTitle:@"Quit Thaw" action:@selector(terminate:) keyEquivalent:@"q"];
     [item setSubmenu:menu];
     [bar addItem:item];

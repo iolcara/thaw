@@ -5,13 +5,13 @@ Two calculators from 2019, thawed out and rebuilt in C++ as a small pixel-art Ma
 - **Temperature:** Fahrenheit to Celsius. Below freezing, the ship is stuck in ice. Warm it up and the ice breaks.
 - **Quadratic:** solves ax² + bx + c = 0 and draws the curve over the sea. The answers are where it meets the water.
 
-About ten seconds after your last key or click, the picture settles and Thaw stops drawing to save power. It also stops while its window is minimized or fully covered. If your Mac is set to **Reduce motion** when you open it, the picture holds still from the start.
+About ten seconds after your last key or click, the picture settles and Thaw stops drawing to save power. It also stops while its window is minimized, hidden or fully covered. If your Mac is set to **Reduce motion** when you open it, the picture holds still from the start.
 
 ![The Quadratic screen, with a curve crossing the water at 1 and 2](screenshot.png)
 
 ## Build the Mac app
 
-You need Apple's command line tools (`xcode-select --install`). Nothing else to download. Tested on an M2 Mac with macOS 27.3.
+You need Apple's command line tools (`xcode-select --install`). Nothing else to download. Tested on an M2 Mac with macOS 27.3.1.
 
     cd app
     ./build.sh && open Thaw.app
